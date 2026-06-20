@@ -1,0 +1,29 @@
+# Stock Price Trend Prediction System -- Python dependencies
+# Tested with Python 3.8 - 3.11 (Section 3.3.2: Python 3.8+).
+
+# --- Data acquisition (Data Layer) ---
+yfinance>=0.2.40
+
+# --- Data processing & numerical computation (Processing Layer) ---
+numpy>=1.23,<2.0
+pandas>=1.5
+
+# --- Technical indicators ---
+# TA-Lib requires the native TA-Lib C library to be installed first
+# (see README "TA-Lib installation"). If it is unavailable, the system falls
+# back to a built-in pandas/NumPy implementation automatically.
+TA-Lib>=0.4.28 ; platform_system != "Windows"
+
+# --- Machine learning / deep learning (Model Layer) ---
+scikit-learn>=1.1
+tensorflow>=2.13,<2.17
+
+# --- Model & scaler serialisation ---
+joblib>=1.2
+
+# --- Presentation Layer (interactive dashboard) ---
+dash>=2.14
+plotly>=5.15
+
+# --- Testing ---
+pytest>=7.0
