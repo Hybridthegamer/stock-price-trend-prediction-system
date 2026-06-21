@@ -1,22 +1,28 @@
 # Stock Price Trend Prediction System -- Python dependencies
-# Tested with Python 3.8 - 3.11 (Section 3.3.2: Python 3.8+).
+#
+# Supported Python versions: 3.10 - 3.12.
+# NOTE: TensorFlow does not yet publish wheels for Python 3.13 or 3.14, so the
+# project will not install on those interpreters. Use Python 3.12 (recommended)
+# or 3.11. Create the virtual environment with, e.g., `py -3.12 -m venv .venv`.
 
 # --- Data acquisition (Data Layer) ---
 yfinance>=0.2.40
 
 # --- Data processing & numerical computation (Processing Layer) ---
-numpy>=1.23,<2.0
+# Upper bound avoids the NumPy 2.x ABI break with some pre-compiled wheels.
+numpy>=1.23,<2.1
 pandas>=1.5
 
 # --- Technical indicators ---
 # TA-Lib requires the native TA-Lib C library to be installed first
 # (see README "TA-Lib installation"). If it is unavailable, the system falls
-# back to a built-in pandas/NumPy implementation automatically.
+# back to a built-in pandas/NumPy implementation automatically, so this line
+# can be removed if you cannot build TA-Lib on your platform.
 TA-Lib>=0.4.28 ; platform_system != "Windows"
 
 # --- Machine learning / deep learning (Model Layer) ---
 scikit-learn>=1.1
-tensorflow>=2.13,<2.17
+tensorflow>=2.13
 
 # --- Model & scaler serialisation ---
 joblib>=1.2

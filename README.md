@@ -86,7 +86,13 @@ report's naming conventions:
 
 Per the non-functional requirements (Section 3.3.2, "Portability"):
 
-- **Python 3.8 or higher** (developed/tested on 3.8 – 3.11)
+- **Python 3.10 – 3.12** (Python **3.12 recommended**).
+  > The project report targets "Python 3.8+", but in practice the version is
+  > bounded by **TensorFlow**, which does **not** yet publish wheels for
+  > **Python 3.13 or 3.14**. Installing on those interpreters fails with
+  > *"Could not find a version that satisfies the requirement tensorflow"*.
+  > Use 3.12 or 3.11. Check your versions with `py -0p` (Windows) or
+  > `ls /usr/bin/python3*` (Linux).
 - Operating system: Windows, macOS, or Linux
 - **RAM:** 4 GB minimum, 8 GB recommended (LSTM training)
 - **Disk:** ~2 GB free (mostly the TensorFlow install)
@@ -110,12 +116,23 @@ cd stock-price-trend-prediction-system
 
 ### 4.2 Create a virtual environment (recommended)
 
+Create the environment with a supported interpreter (3.10–3.12). If your default
+`python` is 3.13/3.14, select 3.12 explicitly via the launcher:
+
 ```bash
-python -m venv .venv
-# Linux / macOS
-source .venv/bin/activate
-# Windows
+# Windows (use the py launcher to pick Python 3.12)
+py -3.12 -m venv .venv
 .venv\Scripts\activate
+
+# Linux / macOS
+python3.12 -m venv .venv
+source .venv/bin/activate
+```
+
+Confirm the version inside the venv before installing:
+
+```bash
+python --version   # should report Python 3.12.x (or 3.11.x / 3.10.x)
 ```
 
 ### 4.3 Install the native TA-Lib C library (required for the native backend)
